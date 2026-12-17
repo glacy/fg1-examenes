@@ -34,6 +34,16 @@ export default defineConfig({
 				},
 			],
 			sidebar: sidebarExamenes,
+			social: [
+				{
+					icon: 'github',
+					label: 'Repo del sitio en GitHub',
+					href: 'https://github.com/glacy/fg1-examenes',
+				},
+			],
+			components: {
+				Footer: './src/components/SiteFooter.astro',
+			},
 		}),
 	],
 });

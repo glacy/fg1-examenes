@@ -10,6 +10,12 @@ instrucciones, formulario (notación matemática con KaTeX), reactivos de
 selección única con clave de respuestas, problemas de desarrollo con
 soluciones plegables y descargas en PDF (examen limpio y con soluciones).
 
+**Proyecto de código abierto.** El código del sitio es de Gerardo Lacy Mora
+(licencia MIT) y el contenido de los exámenes es autoría de la Cátedra de
+Física General I del ITCR (licencia CC BY-NC-SA 4.0) — ver [Licencia](#licencia).
+El repo tiene un enlace directo a GitHub en el encabezado del sitio, junto al
+selector de tema.
+
 ## Contenido del sitio
 
 - **Landing** (`/`): índice de exámenes por semestre con filtros por tema
@@ -107,6 +113,20 @@ el vocabulario de temas/keywords y el sidebar.
 npm run build                   # debe completar sin errores
 node scripts/audit-wcag.mjs     # contraste WCAG 2.x (AA/AAA) de la landing
 ```
+
+## Licencia
+
+Dos licencias, según el material:
+
+| Material | Autoría | Licencia |
+|---|---|---|
+| Código del sitio (componentes, estilos, scripts, config) | Gerardo Lacy Mora | [MIT](LICENSE) |
+| Exámenes, soluciones, formularios y figuras | Cátedra de Física General I, ITCR | [CC BY-NC-SA 4.0](LICENSE-CONTENT.md) |
+
+El contenido evaluativo puede compartirse y adaptarse con atribución a la
+Cátedra, sin fines comerciales y compartiendo derivados bajo la misma
+licencia. El código puede usarse, modificarse y redistribuirse libremente,
+incluso comercialmente, conservando el aviso de licencia.
 
 ## Despliegue en AWS Amplify
 
