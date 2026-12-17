@@ -49,6 +49,22 @@ const comp = (bg, fg) =>
   fg.slice(0, 3).map((v, i) => Math.round(v * fg[3] + bg[i] * (1 - fg[3])));
 
 // servidor estático efímero (solo si no hay BASE_URL externa)
+const auditar = (nombre, fg, bg, min) => {
+  const f = parse(fg);
+  const b = typeof bg === "string" ? parse(bg) : bg;
+  if (!f || !b) {
+    salida.push(`✗  ${nombre}: color no parseable (${fg} / ${bg})`);
+    fallos++;
+    return;
+  }
+  const r = ratio(f.slice(0, 3), b.slice(0, 3));
+  const nivel = r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "≥3" : "FALLA";
+  if (r < min) fallos++;
+  salida.push(
+    `${r >= min ? "✓" : "✗"}  ${nombre}: ${r.toFixed(2)}:1 [${nivel}] (mín ${min})`,
+  );
+};
+
 let servidor = null;
 let base = BASE_URL;
 if (!base) {
@@ -199,7 +215,29 @@ for (const tema of ["dark", "light"]) {
       `${r >= min ? "✓" : "✗"}  ${nombre}: ${r.toFixed(2)}:1 [${nivel}] (mín ${min})`,
     );
   }
+  // página de examen: fecha muted (.meta-examen, 1.4.3)
+  await page.goto(`${base}/examenes/2025-ii/primer-parcial/`, {
+    waitUntil: "networkidle",
+  });
+  await page.waitForTimeout(400);
+  const meta = await page.evaluate(() => {
+    const cs = (el, p) => getComputedStyle(el)[p];
+    const bgOpaco = (el) => {
+      let e = el;
+      while (e) {
+        const bg = cs(e, "backgroundColor");
+        if (bg && !/0\)$/.test(bg)) return bg;
+        e = e.parentElement;
+      }
+      return "rgb(255,255,255)";
+    };
+    const m = document.querySelector(".meta-examen");
+    return { texto: cs(m, "color"), bg: bgOpaco(m) };
+  });
+  auditar("fecha examen (.meta-examen) (1.4.3)", meta.texto, meta.bg, 4.5);
+
   salida.push("");
+  await page.goto(`${base}/`, { waitUntil: "networkidle" });
   await page.evaluate(() =>
     document.querySelector(".filtros")?.scrollIntoView({ block: "center" }),
   );

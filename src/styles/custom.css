@@ -59,7 +59,7 @@ table .katex {
 .meta-examen {
 	margin: 0.25rem 0 1rem;
 	font-size: 0.9rem;
-	color: var(--sl-color-gray-5, #8b8b8b);
+	color: color-mix(in srgb, var(--sl-color-text) 85%, var(--sl-color-bg));
 }
 
 /* --- Soluciones: admoniciones nativas de Starlight colapsables --- */
