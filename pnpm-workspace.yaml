@@ -1,0 +1,7 @@
+# KaTeX 0.18.1 único en el árbol (ver AGENTS.md regla 1): rehype-katex@7
+# declara katex@^0.16; sin este override el math se renderiza con 0.16 y el
+# markup no coincide con el CSS de 0.18.1 (\boxed colapsa en barras, acentos
+# de \vec mal posicionados). pnpm v12 lee los overrides desde aquí, no desde
+# package.json.
+overrides:
+  katex: 0.18.1

@@ -1,0 +1,169 @@
+/* ===== Exámenes Física General I — estilos personalizados ===== */
+
+/* --- KaTeX: alineación y acentos (markup de katex 0.18.1) ---
+   Adaptado de fg1-astro (src/styles/starlight-overrides.css). Con un único
+   katex@0.18.1 en el árbol, el markup de acentos usa .katex-accent y
+   .katex-overlay; estas reglas mantienen la flecha de \vec{} pegada a la
+   letra y coloreada según el tema. */
+.katex {
+	display: inline-block;
+	vertical-align: middle;
+	font-size: 1em;
+	max-width: 100%;
+	line-height: 1.2;
+}
+.katex-display {
+	display: block;
+	margin: 1em 0;
+	text-align: center;
+	max-width: 100%;
+	overflow-x: auto;
+}
+span.katex {
+	vertical-align: middle;
+	line-height: 1.2;
+}
+.katex .katex-accent .katex-overlay {
+	position: relative;
+	top: 0;
+}
+.katex .katex-accent .accent-body {
+	width: 0;
+	position: relative;
+}
+.katex .katex-overlay {
+	display: block;
+	position: relative;
+	top: 0;
+	left: 0;
+}
+.katex .katex-overlay svg,
+.katex .katex-overlay svg path,
+.katex svg,
+.katex svg path {
+	fill: currentColor !important;
+	stroke: currentColor !important;
+	color: currentColor !important;
+}
+table .katex {
+	vertical-align: baseline;
+}
+
+/* --- Respuesta correcta  --- */
+.respuesta {
+	color: var(--sl-color-green-high, #2f9e44);
+	font-weight: 600;
+}
+
+/* --- Metadatos de examen (fecha) --- */
+.meta-examen {
+	margin: 0.25rem 0 1rem;
+	font-size: 0.9rem;
+	color: var(--sl-color-gray-5, #8b8b8b);
+}
+
+/* --- Soluciones: admoniciones nativas de Starlight colapsables --- */
+/* Los pliegues son directivas :::note[...] (admonición nativa); el colapso
+   lo aporta soluciones-toggle.js con la clase .solucion-cerrada. Verde de
+   "respuesta correcta" para las asides de solución dentro de los exámenes. */
+.examen .starlight-aside--note {
+	--sl-color-asides-text-accent: var(--sl-color-green-high, #2f9e44);
+	--sl-color-asides-border: #2f9e44;
+	background-color: color-mix(in srgb, #2f9e44 8%, transparent);
+}
+.examen .starlight-aside--note.solucion-toggle > .starlight-aside__title {
+	cursor: pointer;
+	user-select: none;
+}
+.examen .starlight-aside--note.solucion-toggle > .starlight-aside__title::after {
+	content: " ▾";
+	font-size: 0.9em;
+}
+.examen .starlight-aside--note.solucion-toggle.solucion-abierta
+	> .starlight-aside__title::after {
+	content: " ▴";
+}
+.examen .starlight-aside--note.solucion-cerrada > .starlight-aside__content {
+	display: none;
+}
+/* --- Opciones de selección única (A)-(D) --- */
+/* Las opciones son listas <ol> anidadas dentro del ítem (marcadores decimales
+   en Markdown, única sintaxis válida en CommonMark); se muestran como (A)-(D)
+   con un estilo de contador. */
+@counter-style opcion-marker {
+	system: extends upper-alpha;
+	suffix: ") ";
+}
+.examen li > ol {
+	list-style-type: upper-alpha; /* fallback sin @counter-style */
+	list-style-type: opcion-marker;
+	margin-block: 0.25rem;
+	padding-inline-start: 1.5rem;
+}
+
+/* Clave de selección única */
+.clave-respuestas {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem 0.75rem;
+	padding: 0.5rem 0.9rem;
+	border: 1px dashed var(--sl-color-gray-5);
+	border-radius: 0.5rem;
+	margin: 0.75rem 0;
+}
+.clave-respuestas span {
+	font-variant-numeric: tabular-nums;
+}
+
+/* --- Impresión / PDF --- */
+@page {
+	size: letter;
+	margin: 2cm;
+}
+
+@media print {
+	/* Chrome del sitio fuera (Starlight ya oculta sidebar/TOC/paginación) */
+	.header,
+	footer,
+	.mostrar-soluciones {
+		display: none !important;
+	}
+
+	/* Variante "examen limpio" (por defecto): sin soluciones ni clave */
+	.examen .starlight-aside--note {
+		display: none;
+	}
+	.respuesta {
+		color: inherit;
+		font-weight: inherit;
+	}
+
+	/* Variante "con soluciones": scripts/pdf.mjs añade .con-soluciones al
+	   <html> y abre las asides antes de imprimir */
+	html.con-soluciones .examen .starlight-aside--note {
+		display: block;
+	}
+	html.con-soluciones .respuesta {
+		color: var(--sl-color-green-high, #2f9e44);
+		font-weight: 600;
+	}
+
+	/* Saltos de página y control de cortes */
+	h2 {
+		break-before: page;
+	}
+	h2:first-of-type {
+		break-before: auto;
+	}
+	h2,
+	h3 {
+		break-after: avoid;
+	}
+	figure,
+	.clave-respuestas {
+		break-inside: avoid;
+	}
+	li {
+		break-inside: avoid;
+	}
+}

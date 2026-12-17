@@ -1,0 +1,429 @@
+---
+import { getCollection } from "astro:content";
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { Card, CardGrid } from "@astrojs/starlight/components";
+import {
+	DESCRIPCIONES_TEMAS,
+	ETIQUETAS_TEMAS,
+	ETIQUETAS_TIPOS,
+	TIPOS_EXAMEN,
+	TEMAS,
+} from "../lib/temas";
+
+const entradas = (await getCollection("docs")).filter(
+	(e) => e.data.semestre !== undefined,
+);
+
+const orden_semestres = ["2025-i", "2025-ii", "2026-i", "2026-ii"];
+const titulos_semestres: Record<string, string> = {
+	"2025-i": "I Semestre 2025",
+	"2025-ii": "II Semestre 2025",
+	"2026-i": "I Semestre 2026",
+	"2026-ii": "II Semestre 2026",
+};
+const orden_tipo = (t: string) => {
+	const i = (TIPOS_EXAMEN as readonly string[]).indexOf(t);
+	return i < 0 ? TIPOS_EXAMEN.length : i;
+};
+
+const semestres = orden_semestres.map((sem) => ({
+	sem,
+	titulo: titulos_semestres[sem],
+	examenes: entradas
+		.filter((e) => e.data.semestre === sem)
+		.sort(
+			(a, b) =>
+				orden_tipo(a.data.tipo ?? "") - orden_tipo(b.data.tipo ?? ""),
+		),
+}));
+
+const hay_examenes = entradas.length > 0;
+
+// Exámenes por tema (para los contadores de los filtros, calculados en build)
+const conteo_temas = new Map<string, number>(
+	TEMAS.map((tema) => [
+		tema,
+		entradas.filter((e) => e.data.keywords?.includes(tema)).length,
+	]),
+);
+
+const fecha_legible = (iso: string | undefined) => {
+	if (!iso) return "—";
+	const d = new Date(`${iso}T12:00:00`);
+	if (Number.isNaN(d.getTime())) return iso;
+	return d.toLocaleDateString("es-CR", {
+		day: "numeric",
+		month: "long",
+		year: "numeric",
+	});
+};
+---
+
+<StarlightPage
+	frontmatter={{
+		title: "Física General I — Archivo histórico de exámenes",
+		description:
+			"Archivo histórico de exámenes y soluciones del curso Física General I del Instituto Tecnológico de Costa Rica, filtrables por tema.",
+	}}
+>
+	<section class="indice-intro">
+		<p>
+			Archivo histórico de exámenes y soluciones del curso{" "}
+			<strong>Física General I</strong> de la Escuela de Física / Escuela
+			de Ciencias Naturales y Exactas del Instituto Tecnológico de Costa
+			Rica. Cada examen incluye las instrucciones originales, el
+			formulario y los ítemes de evaluación, con las soluciones plegables.
+		</p>
+	</section>
+
+	<section class="indice-temas">
+		<h2>Temas</h2>
+		<CardGrid>
+			{TEMAS.map((tema) => (
+				<Card title={ETIQUETAS_TEMAS[tema]}>
+					{DESCRIPCIONES_TEMAS[tema]}
+				</Card>
+			))}
+		</CardGrid>
+	</section>
+
+	{hay_examenes && (
+		<section class="indice-examenes">
+			<h2>Exámenes por semestre</h2>
+
+			<div class="filtros" role="group" aria-label="Filtrar por tema">
+				<p class="filtros-titulo" id="filtros-etiqueta">
+					Filtrar por tema
+				</p>
+				<div
+					class="chips"
+					role="group"
+					aria-labelledby="filtros-etiqueta"
+				>
+					<button
+						class="chip"
+						type="button"
+						data-tema=""
+						aria-pressed="true"
+					>
+						Todos
+						<span class="chip-contador">{entradas.length}</span>
+					</button>
+					{TEMAS.map((tema) =>
+						(conteo_temas.get(tema) ?? 0) > 0 ? (
+							<button
+								class="chip"
+								type="button"
+								data-tema={tema}
+								aria-pressed="false"
+							>
+								{ETIQUETAS_TEMAS[tema]}
+								<span class="chip-contador">
+									{conteo_temas.get(tema)}
+								</span>
+							</button>
+						) : null,
+					)}
+				</div>
+				<p class="filtros-estado" id="filtros-estado" role="status" />
+			</div>
+
+			{semestres.map((s) => (
+				<div class="semestre">
+					<h3>{s.titulo}</h3>
+					{s.examenes.length > 0 ? (
+						<div class="tabla-wrap">
+							<table class="tabla-examenes">
+								<thead>
+									<tr>
+										<th scope="col">Examen</th>
+										<th scope="col">Fecha</th>
+										<th scope="col">Temas</th>
+									</tr>
+								</thead>
+								<tbody>
+									{s.examenes.map((e) => (
+										<tr
+											data-temas={
+												e.data.keywords?.join(" ") ?? ""
+											}
+										>
+											<td>
+												<a href={`/${e.id}/`}>
+													{e.data.tipo
+														? (ETIQUETAS_TIPOS[
+																e.data.tipo
+															] ?? e.data.title)
+														: e.data.title}
+												</a>
+											</td>
+											<td>{fecha_legible(e.data.fecha)}</td>
+											<td class="celda-temas">
+												{e.data.keywords
+													?.map((k) => ETIQUETAS_TEMAS[k])
+													.join(", ")}
+											</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						</div>
+					) : (
+						<p>
+							<em>Sin exámenes migrados todavía.</em>
+						</p>
+					)}
+				</div>
+			))}
+		</section>
+	)}
+
+	<script>
+		const chips =
+			document.querySelectorAll<HTMLButtonElement>(".chip[data-tema]");
+		const filas =
+			document.querySelectorAll<HTMLTableRowElement>("tr[data-temas]");
+		const estado = document.querySelector("#filtros-estado");
+		let activo = "";
+
+		const aplicar = () => {
+			let visibles = 0;
+			filas.forEach((tr) => {
+				const temas = (tr.dataset.temas ?? "").split(" ");
+				const pasa = !activo || temas.includes(activo);
+				tr.hidden = !pasa;
+				if (pasa) visibles++;
+			});
+			document
+				.querySelectorAll<HTMLDivElement>(".semestre")
+				.forEach((sec) => {
+					sec.hidden =
+						sec.querySelectorAll("tr[data-temas]:not([hidden])")
+							.length === 0;
+				});
+			if (estado) {
+				estado.textContent = activo
+					? `Mostrando ${visibles} de ${filas.length} exámenes`
+					: `${filas.length} exámenes`;
+			}
+		};
+
+		chips.forEach((c) =>
+			c.addEventListener("click", () => {
+				chips.forEach((x) =>
+					x.setAttribute("aria-pressed", String(x === c)),
+				);
+				activo = c.dataset.tema ?? "";
+				aplicar();
+			}),
+		);
+		aplicar();
+	</script>
+</StarlightPage>
+
+<style>
+	/* ===== Landing: intro ===== */
+	.indice-intro {
+		font-size: 1.05rem;
+		max-width: 44rem;
+	}
+
+	/* ===== Temas: tarjetas de Starlight (CardGrid/Card) ===== */
+	/* El grid responsivo y los colores los aporta Starlight; sin CSS propio. */
+
+	/* ===== Barra de filtros (sticky solo en pantallas anchas) ===== */
+	.filtros {
+		display: grid;
+		gap: 0.6rem;
+		background: color-mix(in srgb, var(--sl-color-bg) 85%, transparent);
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.9rem;
+		padding: 0.75rem 1rem;
+		margin-block: 1rem;
+	}
+	@media (min-width: 48em) {
+		.filtros {
+			position: sticky;
+			top: calc(var(--sl-nav-height) + 0.75rem);
+			z-index: 20;
+			backdrop-filter: blur(10px);
+			-webkit-backdrop-filter: blur(10px);
+			box-shadow: 0 4px 18px
+				color-mix(in srgb, var(--sl-color-black) 12%, transparent);
+		}
+	}
+	@supports not (backdrop-filter: blur(1px)) {
+		.filtros {
+			background: var(--sl-color-bg);
+		}
+	}
+	.filtros-titulo {
+		margin: 0;
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: color-mix(in srgb, var(--sl-color-text) 85%, var(--sl-color-bg));
+	}
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center; /* sin estiramientos: chips uniformes */
+		gap: 0.45rem;
+	}
+	.chips:has(> .chip:nth-child(9)) {
+		flex-wrap: wrap;
+		flex-wrap: balance;
+	}
+
+	/* --- chips (píldoras de filtro) — contraste WCAG AA/AAA --- */
+	/* Superficie elevada (bg-nav) + borde al 50% entre texto y fondo: el borde
+	   mantiene ≥3:1 contra el fondo de la barra Y contra el relleno del chip,
+	   en ambos temas (WCAG 1.4.11 contraste no-textual). Texto completo
+	   --sl-color-text sobre bg-nav: ≥13:1 (AAA). */
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45em;
+		margin: 0; /* neutraliza el margin-block de .sl-md (Starlight) */
+		min-height: 2.35rem;
+		padding: 0.3rem 0.9rem;
+		border-radius: 999px;
+		border: 1px solid
+			color-mix(in srgb, var(--sl-color-text) 80%, var(--sl-color-bg));
+		background: var(--sl-color-bg-nav);
+		color: var(--sl-color-text);
+		font: inherit;
+		font-size: 0.875rem;
+		line-height: 1.1;
+		cursor: pointer;
+		transition:
+			background-color 160ms ease,
+			border-color 160ms ease,
+			color 160ms ease,
+			box-shadow 160ms ease;
+	}
+	.chip:hover {
+		background: color-mix(
+			in srgb,
+			var(--sl-color-accent) 14%,
+			var(--sl-color-bg-nav)
+		);
+	}
+	.chip:focus-visible {
+		outline: 2px solid var(--sl-color-accent);
+		outline-offset: 2px;
+	}
+	.chip[aria-pressed="true"] {
+		background: var(--sl-color-accent-low);
+		border-color: transparent;
+		color: var(--sl-color-white);
+		font-weight: 600;
+		box-shadow: 0 2px 10px
+			color-mix(in srgb, var(--sl-color-accent) 35%, transparent);
+	}
+	.chip[aria-pressed="true"]:hover {
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-white);
+	}
+	/* Modo oscuro: relleno claro (accent-high) + texto negro — ≥10:1 */
+	:global([data-theme="dark"]) .chip[aria-pressed="true"],
+	:global([data-theme="dark"]) .chip[aria-pressed="true"]:hover {
+		background: var(--sl-color-accent-high);
+		color: var(--sl-color-black);
+	}
+	.chip-contador {
+		font-size: 0.72em;
+		font-variant-numeric: tabular-nums;
+		padding: 0.1em 0.55em;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--sl-color-text) 12%, transparent);
+	}
+	.chip[aria-pressed="true"] .chip-contador {
+		background: transparent;
+	}
+
+	/* --- anuncio de resultados (región viva) --- */
+	.filtros-estado {
+		margin: 0;
+		min-height: 1.2em;
+		font-size: 0.8rem;
+		color: color-mix(in srgb, var(--sl-color-text) 85%, var(--sl-color-bg));
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.chip {
+			transition: none;
+		}
+	}
+
+	/* ===== Secciones por semestre ===== */
+	.semestre h3 {
+		margin-block: 1.75rem 0.75rem;
+		padding-block-end: 0.4rem;
+		border-block-end: 1px solid var(--sl-color-hairline);
+	}
+
+	/* --- tablas de exámenes --- */
+	.tabla-wrap {
+		overflow-x: auto;
+		scrollbar-gutter: stable;
+	}
+	.tabla-examenes {
+		inline-size: 100%;
+		border-collapse: collapse;
+		font-size: 0.92rem;
+	}
+	.tabla-examenes th {
+		text-align: start;
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.07em;
+		text-transform: uppercase;
+		color: color-mix(in srgb, var(--sl-color-text) 85%, var(--sl-color-bg));
+		padding: 0.5rem 0.9rem;
+		border-block-end: 1px solid
+			color-mix(in srgb, var(--sl-color-text) 80%, var(--sl-color-bg));
+	}
+	.tabla-examenes td {
+		padding: 0.6rem 0.9rem;
+		border-block-end: 1px solid
+			color-mix(in srgb, var(--sl-color-hairline) 60%, transparent);
+	}
+	.tabla-examenes tbody tr {
+		transition: background-color 120ms ease;
+	}
+	.tabla-examenes tbody tr:hover {
+		background: color-mix(in srgb, var(--sl-color-text) 4%, transparent);
+	}
+	.tabla-examenes tbody tr:last-child td {
+		border-block-end: none;
+	}
+	.tabla-examenes td:first-child a {
+		font-weight: 600;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.tabla-examenes tbody tr {
+			transition: none;
+		}
+	}
+
+	/* ===== Ajustes móviles ===== */
+	@media (max-width: 40rem) {
+		.filtros {
+			padding: 0.65rem 0.75rem;
+			border-radius: 0.75rem;
+		}
+		.chip {
+			font-size: 0.8rem;
+			padding: 0.25rem 0.75rem;
+		}
+		.tabla-examenes {
+			font-size: 0.85rem;
+		}
+		.tabla-examenes th,
+		.tabla-examenes td {
+			padding-inline: 0.5rem;
+		}
+	}
+</style>
