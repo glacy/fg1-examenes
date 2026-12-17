@@ -293,7 +293,7 @@ Resuelva de forma razonada los siguientes ejercicios. Use esquemas y dibujos cua
 
     Analicemos el sistema desde la perspectiva del trabajo y la energía. Para ello, definamos cinco estados o configuraciones del sistema:
 
-    ![image](/figuras/energia-friccion-2-sol.svg){width="868" height="595" loading="lazy" decoding="async"}
+    ![image](/figuras/energia-friccion-2-sol.svg)
 
     Ahora, apliquemos el Teorema de conservación de la energía para comparar la energía mecánica del sistema entre las distintas configuraciones:
 

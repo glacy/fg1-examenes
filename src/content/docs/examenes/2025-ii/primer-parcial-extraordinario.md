@@ -239,7 +239,7 @@ Resuelva de forma razonada los siguientes ejercicios. Use esquemas y dibujos cua
 
     :::note[Solución del problema]
 
-    1.  Considerando a la Tierra en el origen de un sistema cartesiano, las posiciones de Marte, de la Tierra y de Júpiter se representan gráficamente de la siguiente manera ![image](/figuras/tierra-marte-jupiter.svg){width="297" height="147" loading="lazy" decoding="async"} Puede explorar esta figura interactivamente mediante este [](https://tecdigital.tec.ac.cr/dotlrn/catedras.tec/catedradefsicagenerali/file-storage/view/examenes-viejos/ii-semestre-2025/1p-2S-2025-tierra_marte_jupiter.html)
+    1.  Considerando a la Tierra en el origen de un sistema cartesiano, las posiciones de Marte, de la Tierra y de Júpiter se representan gráficamente de la siguiente manera ![image](/figuras/tierra-marte-jupiter.svg) Puede explorar esta figura interactivamente mediante este [este enlace](https://tecdigital.tec.ac.cr/dotlrn/catedras.tec/catedradefsicagenerali/file-storage/view/examenes-viejos/ii-semestre-2025/1p-2S-2025-tierra_marte_jupiter.html)
 
     2.  Las distancias entre cada planeta y la Tierra están dadas por la magnitud de su vector posición, de manera que 
 

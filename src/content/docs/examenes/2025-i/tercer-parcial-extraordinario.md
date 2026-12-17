@@ -242,7 +242,7 @@ Resuelva de forma razonada los siguientes ejercicios. Use esquemas y dibujos cua
 
     :::note[Solución del problema]
 
-    ![image](/figuras/macetas-dcl-repo.svg){width="605" height="427" loading="lazy" decoding="async"} De la simetría del sistema **respecto al centro de la viga**, podemos notar que las torcas de las macetas de los extremos se cancelan entre sí. ![image](/figuras/macetas-dcl-repo-2.svg){width="605" height="427" loading="lazy" decoding="async"} A partir de esto, las ecuaciones de equilibrio estático toman la forma 
+    ![image](/figuras/macetas-dcl-repo.svg) De la simetría del sistema **respecto al centro de la viga**, podemos notar que las torcas de las macetas de los extremos se cancelan entre sí. ![image](/figuras/macetas-dcl-repo-2.svg) A partir de esto, las ecuaciones de equilibrio estático toman la forma 
 
     $$
     \begin{aligned} \sum F_y=&-3mg-Mg+T_1\sin(30^\circ)+T_2\sin(65^\circ)=0 \sum \tau_z=&-(1,25\ \text{m})T_{1,\perp}-mg\ell_1+T_{2,\perp}=0, \end{aligned}
@@ -297,7 +297,7 @@ Resuelva de forma razonada los siguientes ejercicios. Use esquemas y dibujos cua
 
     :::note[Solución del problema]
 
-    ![image](/figuras/sistema-polea-esfera-dcl-repo.svg){width="550" height="277" loading="lazy" decoding="async"}
+    ![image](/figuras/sistema-polea-esfera-dcl-repo.svg)
 
     Dado que la cuerda no resbala, tiene que satisfacerse que la aceleración lineal de un punto sobre el borde de la polea ($R_p\alpha_p$) sea igual a la aceleración del bloque ($a_b$). Por la misma razón, la acelereración lineal de la esfera ($a_e$), debe ser igual a la aceleración lineal del bloque; de manera que 
 

@@ -342,7 +342,7 @@ Resuelva de forma razonada los siguientes ejercicios. Use esquemas y dibujos cua
 
     :::note[Solución del problema]
 
-    ![image](/figuras/cana-pescar-DCL.svg){width="505" height="332" loading="lazy" decoding="async"}
+    ![image](/figuras/cana-pescar-DCL.svg)
 
     A partir del equilibrio rotacional 
 

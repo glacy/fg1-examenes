@@ -258,7 +258,7 @@ Resuelva de forma razonada los siguientes ejercicios. Use esquemas y dibujos cua
 
     :::note[Solución del problema]
 
-    ![image](/figuras/macetas-dcl.svg){width="571" height="413" loading="lazy" decoding="async"} De la simetría del sistema **respecto al centro de la viga**, podemos notar que las torcas que generan los pesos de las macetas se cancelan por pares.
+    ![image](/figuras/macetas-dcl.svg) De la simetría del sistema **respecto al centro de la viga**, podemos notar que las torcas que generan los pesos de las macetas se cancelan por pares.
 
     A partir de esto, las ecuaciones de equilibrio estático toman la forma 
 
@@ -296,7 +296,7 @@ Resuelva de forma razonada los siguientes ejercicios. Use esquemas y dibujos cua
     \boxed{T_1=\frac{\ell_2}{\ell_1}T_2 =65,1\text{ N}}
     $$
 
-     ![image](/figuras/macetas-dcl-2.svg){width="571" height="413" loading="lazy" decoding="async"}
+     ![image](/figuras/macetas-dcl-2.svg)
 
     :::
 
@@ -323,7 +323,7 @@ Resuelva de forma razonada los siguientes ejercicios. Use esquemas y dibujos cua
 
     :::note[Solución del problema]
 
-    ![image](/figuras/sistema-polea-esfera-dcl.svg){width="455" height="259" loading="lazy" decoding="async"}
+    ![image](/figuras/sistema-polea-esfera-dcl.svg)
 
     Dado que la cuerda no resbala, tiene que satisfacerse que la aceleración lineal de un punto sobre el borde de la polea ($R_p\alpha_p$) sea igual a la aceleración del bloque ($a_b$). Por la misma razón, la acelereración lineal de la esfera ($a_e$), debe ser igual a la aceleración lineal del bloque; de manera que 
 

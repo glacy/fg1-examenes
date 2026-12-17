@@ -374,7 +374,7 @@ Resuelva de forma razonada los siguientes ejercicios. Use esquemas y dibujos cua
 
     :::note[Solución del problema]
 
-    ![image](/figuras/sistema-polea-esfera-repo-final-dcl.svg){width="601" height="259" loading="lazy" decoding="async"}
+    ![image](/figuras/sistema-polea-esfera-repo-final-dcl.svg)
 
     Dado que la cuerda no resbala, tiene que satisfacerse que la aceleración lineal de un punto sobre el borde de la polea ($R_p\alpha_p$) sea igual a la aceleración lineal de las esferas ($a$), de manera que 
 

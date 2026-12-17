@@ -212,7 +212,7 @@ Resuelva de forma razonada los siguientes ejercicios. Use esquemas y dibujos cua
     \alpha=40^\circ-25^\circ=15^\circ
     $$
 
-     Sobre la caja actúan el peso de la caja, la normal, la fuerza de fricción y la fuerza de empuje. El DCL es el siguiente: ![image](/figuras/DCL-2p-repo-I2025.svg){width="312" height="324" loading="lazy" decoding="async"}
+     Sobre la caja actúan el peso de la caja, la normal, la fuerza de fricción y la fuerza de empuje. El DCL es el siguiente: ![image](/figuras/DCL-2p-repo-I2025.svg)
 
     Como el movimiento de la caja a lo largo del plano inclinado es con velocidad constante, la aceleración del movimiento es nula, de manera que 
 
@@ -301,7 +301,7 @@ Resuelva de forma razonada los siguientes ejercicios. Use esquemas y dibujos cua
 
     Tomemos como referencia los 3 \"puntos\" que se muestran en la siguiente figura:
 
-    ![image](/figuras/2p-repo-sol-energia.svg){width="575" height="280" loading="lazy" decoding="async"}
+    ![image](/figuras/2p-repo-sol-energia.svg)
 
     Tomando como referencia el punto de máxima compresión del resorte, la energía potencial elástica almacenada en el resorte después de haberse comprimido es: 
 

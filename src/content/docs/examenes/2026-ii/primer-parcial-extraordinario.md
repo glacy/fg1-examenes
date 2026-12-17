@@ -250,7 +250,7 @@ Resuelva de forma razonada los siguientes 2 ejercicios. Debe incluir en su cuade
 
     :::note[Solución del problema]
 
-    El DCL para $A$ es el siguiente ![image](/figuras/DCL_mA_1p_repo_II-2026.svg){width="320" height="467" loading="lazy" decoding="async"} El DCL para $B$ es el siguiente ![image](/figuras/DCL_mB_1p_repo_II-2026.svg){width="423" height="690" loading="lazy" decoding="async"} Al plantear la Segunda Ley de Newton en \"$y$\" para ambos bloques tenemos,
+    El DCL para $A$ es el siguiente ![image](/figuras/DCL_mA_1p_repo_II-2026.svg) El DCL para $B$ es el siguiente ![image](/figuras/DCL_mB_1p_repo_II-2026.svg) Al plantear la Segunda Ley de Newton en \"$y$\" para ambos bloques tenemos,
 
     - Para $A$: 
 

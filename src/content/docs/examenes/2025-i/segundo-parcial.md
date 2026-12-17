@@ -221,7 +221,7 @@ Resuelva de forma razonada los siguientes ejercicios. Use esquemas y dibujos cua
 
     :::note[Solución del problema]
 
-    Sobre la caja actúan el peso de la caja, la normal, la fuerza de fricción y la fuerza de empuje. El DCL es el siguiente: ![image](/figuras/DCL-2p-I2025.svg){width="312" height="324" loading="lazy" decoding="async"}
+    Sobre la caja actúan el peso de la caja, la normal, la fuerza de fricción y la fuerza de empuje. El DCL es el siguiente: ![image](/figuras/DCL-2p-I2025.svg)
 
     Como el movimiento de la caja a lo largo del plano inclinado es con velocidad constante, la aceleración del movimiento es nula, de manera que 
 

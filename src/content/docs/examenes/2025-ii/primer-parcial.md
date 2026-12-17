@@ -253,7 +253,7 @@ Resuelva de forma razonada los siguientes ejercicios. Use esquemas y dibujos cua
 
     :::note[Solución del problema]
 
-    1.  Considerando al Sol en el origen de un sistema cartesiano, las posiciones del Sol, de la Tierra y de Júpiter se representan gráficamente de la siguiente manera ![image](/figuras/tierra-jupiter.svg){width="672" height="247" loading="lazy" decoding="async"} Puede explorar esta figura interactivamente mediante este [](https://tecdigital.tec.ac.cr/dotlrn/catedras.tec/catedradefsicagenerali/file-storage/view/examenes-viejos/ii-semestre-2025/1p-2S-2025-tierra_jupiter.html)
+    1.  Considerando al Sol en el origen de un sistema cartesiano, las posiciones del Sol, de la Tierra y de Júpiter se representan gráficamente de la siguiente manera ![image](/figuras/tierra-jupiter.svg) Puede explorar esta figura interactivamente mediante este [este enlace](https://tecdigital.tec.ac.cr/dotlrn/catedras.tec/catedradefsicagenerali/file-storage/view/examenes-viejos/ii-semestre-2025/1p-2S-2025-tierra_jupiter.html)
 
     2.  Las distancias entre cada planeta y el Sol están dadas por la magnitud de su vector posición, de manera que 
 

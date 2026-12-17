@@ -269,11 +269,11 @@ Resuelva de forma razonada los siguientes 2 ejercicios. Debe incluir en su cuade
 
     DCL para $A$:
 
-    ![image](/figuras/DCL_mA.svg){height="283" width="340" loading="lazy" decoding="async"}
+    ![image](/figuras/DCL_mA.svg)
 
     DCL para $B$:
 
-    ![image](/figuras/DCL_mB.svg){height="407" width="320" loading="lazy" decoding="async"}
+    ![image](/figuras/DCL_mB.svg)
 
     Al plantear la Segunda Ley de Newton para $B$, tenemos que
 
