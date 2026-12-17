@@ -1,87 +1,134 @@
-# Sitio Astro/Starlight — Física General I (ITCR)
+# fg1-examenes
 
-Sitio de documentación para los exámenes históricos del curso Física General I
-del Instituto Tecnológico de Costa Rica, construido con **Astro 7** y
-**Starlight 0.43**. El contexto completo del proyecto y el pipeline de
-migración LaTeX → Markdown están en el `AGENTS.md` de la raíz del repositorio
-y en [`DOCUMENTACION.md`](../DOCUMENTACION.md).
+Archivo histórico de exámenes y soluciones del curso **Física General I** del
+Instituto Tecnológico de Costa Rica, publicado como sitio estático con
+**Astro 7** y **Starlight 0.43**.
+
+Incluye 30 exámenes de los semestres 2025-I a 2026-II (parciales,
+extraordinarios, reposiciones y suficiencia). Cada examen publica sus
+instrucciones, formulario (notación matemática con KaTeX), reactivos de
+selección única con clave de respuestas, problemas de desarrollo con
+soluciones plegables y descargas en PDF (examen limpio y con soluciones).
+
+## Contenido del sitio
+
+- **Landing** (`/`): índice de exámenes por semestre con filtros por tema
+  (chips accesibles, WCAG AA/AAA), contadores y descargas
+- **Páginas de examen** (`/examenes/<semestre>/<examen>/`): contenido en
+  Markdown con matemáticas renderizadas por KaTeX y soluciones colapsables
+- **PDFs** (`/pdf/<semestre>/<examen>/`): carta, en dos variantes por examen
+- **Temas por examen**: vectores, cinemática, dinámica, trabajo y energía,
+  cantidad de movimiento, rotación, equilibrio estático y gravitación
+
+## Requisitos
+
+- Node 22 (ver `.nvmrc`)
+- npm
+- Para regenerar PDFs: Chromium de Playwright (`npx playwright install chromium`)
 
 ## Desarrollo
 
-Para iniciar el servidor de desarrollo, usa modo background:
-
-```
-astro dev --background
-```
-
-Administra el servidor con `astro dev stop`, `astro dev status` y
-`astro dev logs`.
-
-Build de producción (valida el schema de content collections, KaTeX y el
-sidebar):
-
-```
-npm run build
+```bash
+npm install          # dependencias
+npm run dev          # servidor de desarrollo
+npm run build        # build de producción → dist/
+npm run preview      # sirve dist/ localmente
 ```
 
-## Estructura relevante
+## Estructura del repo
 
 ```
-astro.config.mjs          # Starlight: locale root (es), sidebar generado,
-                          #   KaTeX, head con soluciones-toggle.js, customCss
-src/content.config.ts     # Collection `docs` con schema extendido:
-                          #   semestre, tipo, fecha, conSolucion, keywords
-src/lib/temas.ts          # VOCABULARIO CANÓNICO de temas y tipos de examen
-                          #   (fuente única; migrar.py lo valida desde aquí)
-src/lib/sidebar-examenes.mjs  # Sidebar GENERADO por migrar.py (no editar a mano)
-src/pages/index.astro     # Landing dinámica (filtros por tema y solución)
-src/styles/custom.css     # Fixes KaTeX, variante --solucion (verde), colapso,
-                          #   incisos A) B) C), CSS de impresión/PDF
-src/content/docs/examenes/<semestre>/  # Páginas de examen generadas (.md)
-public/figuras/           # Figuras SVG/PNG (generadas por scripts/figuras.py)
-public/pdf/               # PDFs carta GENERADOS por scripts/pdf.mjs (servidos en /pdf/)
-public/soluciones-toggle.js  # Colapso de asides de solución + botón global
+astro.config.mjs              # Starlight (locale es, sidebar, KaTeX),
+                              #   procesador unified + remark/rehype math
+src/content.config.ts         # Collection docs: semestre, tipo, fecha,
+                              #   conSolucion, keywords (zod)
+src/lib/temas.ts              # VOCABULARIO CANÓNICO de temas y tipos de
+                              #   examen (fuente única del sitio)
+src/lib/sidebar-examenes.mjs  # Sidebar de exámenes (generado; no editar)
+src/pages/index.astro         # Landing: filtros por tema + tabla de temas
+src/styles/custom.css         # Fixes KaTeX, colores de soluciones,
+                              #   marcadores A) B) C), CSS de impresión
+src/content/docs/examenes/<semestre>/   # Páginas de examen (.md)
+public/figuras/               # Figuras SVG/PNG de los exámenes
+public/pdf/<semestre>/        # PDFs carta (2 variantes por examen)
+public/soluciones-toggle.js   # Colapso de soluciones + botón global
+scripts/pdf.mjs               # Genera los PDFs (Playwright/Chromium)
+scripts/audit-wcag.mjs        # Auditoría de contraste WCAG de la landing
+amplify.yml                   # Build spec de AWS Amplify Hosting
+.nvmrc                        # Versión de Node (22)
 ```
 
-## Reglas al editar contenido o config
+## Contenido: cómo editar un examen
+
+Las páginas de examen son Markdown plano (no MDX). El frontmatter controla la
+publicación:
+
+```yaml
+title: Primer examen parcial — I Semestre 2026
+semestre: 2026-i                  # agrupa el examen en la landing
+tipo: primer-parcial              # ordena dentro del semestre
+fecha: "2026-04-20"               # entrecomillada (YAML la parsearía como fecha)
+conSolucion: true
+keywords: [cinematica, vectores]  # temas para los filtros (deben existir en src/lib/temas.ts)
+descargas:                        # enlaces de la sección Descargas
+  - { etiqueta: "Examen (PDF)", href: "/pdf/2026-i/primer-parcial/primer-parcial.pdf" }
+```
+
+Las soluciones van como admoniciones nativas de Starlight colapsables:
+
+```md
+:::note[Solución del problema]
+…procedimiento y $\boxed{resultado}$…
+:::
+```
+
+Al agregar o editar exámenes, ejecuta `npm run build`: valida el schema,
+el vocabulario de temas/keywords y el sidebar.
+
+## Reglas técnicas importantes
 
 1. **No actualices `katex`** más allá de `0.18.1` ni quites el campo
-   `overrides` de `package.json`: rehype-katex declara `^0.16` y un KaTeX
-   distinto rompe el render de `\vec{}` (detalles en el AGENTS.md raíz).
+   `overrides` de `package.json` (ni el de `pnpm-workspace.yaml`): rehype-katex
+   declara `^0.16` y un KaTeX distinto rompe el render de `\vec{}` y de los
+   marcos `\boxed{}`. Tras un `pnpm install`, verifica con `npm ls katex`.
 2. **El procesador Markdown es `unified()` de `@astrojs/markdown-remark`**
-   (Sätteri, el default de Astro 7, no soporta `remarkPlugins`).
-3. **Las páginas de examen son `.md`** (no MDX). Las soluciones van como
-   directivas nativas `:::note[Título]` colapsadas por
-   `soluciones-toggle.js`; los resaltados son spans `.respuesta`/`.rojo`.
-4. **Cambiar el vocabulario de temas**: edita `src/lib/temas.ts` y
-   actualiza también la tabla de temas de la landing dinámica.
-5. **Fechas en frontmatter entrecomilladas** (`fecha: "2026-04-20"`) o YAML
-   las parsea como Date y el schema (string) falla.
-6. **CSS de KaTeX** se carga vía `customCss: [..., 'katex/dist/katex.min.css']`;
-   quitarlo deja el math sin estilos ni fuentes.
+   configurado en `astro.config.mjs` (Sätteri, el default de Astro 7, no
+   soporta `remarkPlugins`).
+3. **Las páginas de examen son `.md`** (no MDX): el contenido matemático con
+   llaves `{}` choca con la sintaxis JSX de MDX.
+4. **Fechas del frontmatter entrecomilladas** (`fecha: "2026-04-20"`): sin
+   comillas, YAML las parsea como fecha y el schema (string) falla.
+5. **El CSS de KaTeX** se carga vía `customCss: […, 'katex/dist/katex.min.css']`;
+   quitarlo deja las fórmulas sin estilos ni fuentes.
 
 ## Verificación tras cambios
 
 ```bash
-npm run build                        # sin errores + sin warnings de deprecación
-cd .. && python3 scripts/qa.py      # páginas .md válidas
-python3 ../scripts/qa.py --dist     # HTML compilado: KaTeX + figuras
+npm run build                   # debe completar sin errores
+node scripts/audit-wcag.mjs     # contraste WCAG 2.x (AA/AAA) de la landing
 ```
 
 ## Despliegue en AWS Amplify
 
-El repo está preparado para Amplify Hosting (`amplify.yml` + `.nvmrc`, Node 22):
+Desplegado en AWS Amplify Hosting conectado a GitHub: **cada push a `main`
+redeployea automáticamente** (`amplify.yml`: Node 22 → `npm ci` →
+`npm run build`, artefactos en `dist/`).
 
-1. Crea el repo en GitHub y sube este directorio como raíz:
-   ```
-   git remote add origin git@github.com:<usuario>/<repo>.git
-   git push -u origin main
-   ```
-2. AWS Console → **Amplify Hosting** → *Deploy new app* → conecta GitHub →
-   elige el repo y la rama `main`. Amplify detecta `amplify.yml`
-   (`npm ci` → `npm run build`, artefactos en `dist/`).
-3. La URL queda en `https://main.<id>.amplifyapp.com`. Cada push a `main`
-   redeployea automáticamente.
-4. Opcional: dominio propio en *Domain management*. Al fijarlo, añade
+### Configuración inicial (referencia)
+
+1. AWS Console → **Amplify Hosting** → *Deploy new app* → conectar GitHub →
+   repo y rama `main`. Amplify lee `amplify.yml` automáticamente.
+2. La URL queda en `https://main.<id>.amplifyapp.com`.
+3. Opcional: dominio propio en *Domain management*. Al fijarlo, añade
    `site: 'https://tu-dominio'` en `astro.config.mjs` (activa el sitemap y
    las URLs canónicas) y haz push.
+
+### Troubleshooting: error `.omega/.amplify`
+
+Amplify Gen 3 autodetecta Astro como framework SSR y espera el directorio del
+adapter (`.omega/.amplify`). Este sitio es **100% estático**: el build produce
+`dist/` y el adapter nunca corre.
+
+**Solución**: consola de Amplify → App settings → Build settings → Edit →
+activar *Customize build output settings* y fijar **Output directory: `dist`**.
+Guardar y reintentar el despliegue.
